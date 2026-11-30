@@ -58,3 +58,4 @@ jobs:
           debug: true
         env:
           CHROMATIC_INDEX_URL: ${{ github.event.inputs.chromatic_index_url || 'https://chromatic-www-pr-12597.herokuapp.com' }}
+          STORYBOOK_GITHUB_EVENT_NAME: ${{ github.event_name }}
