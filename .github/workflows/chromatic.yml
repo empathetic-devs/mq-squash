@@ -11,9 +11,9 @@ on:
         required: false
         type: string
       chromatic_index_url:
-        description: "Chromatic index URL (empty uses default staging index)"
+        description: "Chromatic index URL (empty uses the chromatic-www-pr-12597 review app)"
         required: false
-        default: "https://index.staging-chromatic.com"
+        default: "https://chromatic-www-pr-12597.herokuapp.com"
 
 jobs:
   chromatic:
@@ -56,3 +56,6 @@ jobs:
         with:
           projectToken: ${{ github.event.inputs.project_token || secrets.CHROMATIC_PROJECT_TOKEN }}
           debug: true
+        env:
+          CHROMATIC_INDEX_URL: ${{ github.event.inputs.chromatic_index_url || 'https://chromatic-www-pr-12597.herokuapp.com' }}
+          STORYBOOK_GITHUB_EVENT_NAME: ${{ github.event_name }}
